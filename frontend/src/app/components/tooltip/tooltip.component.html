@@ -1,0 +1,17 @@
+<!-- Tooltip - Glassmorphism Design -->
+<div
+  class="tooltip"
+  *ngIf="isVisible() && hoveredBody()"
+  [style.left.px]="mouseX() + 15"
+  [style.top.px]="mouseY() + 15"
+>
+  <div class="tooltip-header">
+    <span class="tooltip-icon">{{ hoveredBody()?.name === 'Sun' ? '☀️' : '🪐' }}</span>
+    <span class="tooltip-name">{{ hoveredBody()?.name }}</span>
+  </div>
+  <div class="tooltip-divider"></div>
+  <div class="tooltip-data">
+    <span class="tooltip-label">Distanz von Sonne:</span>
+    <span class="tooltip-value">{{ formatDistance(distanceToEarth()) }}</span>
+  </div>
+</div>

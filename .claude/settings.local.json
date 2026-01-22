@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(test:*)",
+      "Bash(chmod:*)",
+      "Bash(tree:*)",
+      "Bash(node --version)",
+      "Bash(npm --version:*)",
+      "Bash(docker --version:*)",
+      "Bash(pip install:*)",
+      "Bash(python -m uvicorn:*)",
+      "Bash(curl:*)",
+      "Bash(python -m json.tool:*)",
+      "Bash(npm install:*)",
+      "Bash(npm start)",
+      "Bash(ls:*)",
+      "Bash(python test_skyfield.py:*)",
+      "Bash(pkill:*)",
+      "Bash(taskkill:*)",
+      "Bash(for i in {1..3})",
+      "Bash(do echo \"Request $i:\")",
+      "Bash(done)",
+      "Bash(npm run build:*)",
+      "Bash(python:*)",
+      "Bash(npx ng build:*)",
+      "Bash(timeout 30 tail:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(docker-compose ps:*)",
+      "Bash(docker-compose down:*)",
+      "Bash(docker-compose logs:*)"
+    ]
+  }
+}

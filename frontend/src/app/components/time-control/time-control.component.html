@@ -1,0 +1,62 @@
+<div class="time-control-container">
+  <div class="time-control-panel">
+    <!-- Left Section: Speed Controls -->
+    <div class="control-section speed-controls">
+      <button
+        class="control-btn"
+        [disabled]="!canDecreaseSpeed()"
+        (click)="decreaseSpeed()"
+        title="Langsamer"
+      >
+        ⏪
+      </button>
+
+      <button
+        class="control-btn play-pause"
+        (click)="togglePlayPause()"
+        [title]="isPaused() ? 'Abspielen' : 'Pausieren'"
+      >
+        {{ isPaused() ? '▶️' : '⏸️' }}
+      </button>
+
+      <button
+        class="control-btn"
+        [disabled]="!canIncreaseSpeed()"
+        (click)="increaseSpeed()"
+        title="Schneller"
+      >
+        ⏩
+      </button>
+    </div>
+
+    <!-- Middle Section: Speed & Date Display -->
+    <div class="control-section info-display">
+      <div class="speed-display">
+        <span class="label">Geschwindigkeit:</span>
+        <span class="value">{{ currentSpeedLabel() }}</span>
+      </div>
+      <div class="date-display">
+        <span class="label">Datum:</span>
+        <span class="value">{{ formattedDate() }}</span>
+      </div>
+    </div>
+
+    <!-- Right Section: Reset & Orbit Toggle -->
+    <div class="control-section reset-controls">
+      <button
+        class="control-btn orbit-toggle-btn"
+        (click)="toggleOrbits()"
+        [title]="orbitsVisible ? 'Orbits ausblenden' : 'Orbits einblenden'"
+      >
+        {{ orbitsVisible ? '👁️' : '🚫' }} Orbits
+      </button>
+      <button
+        class="control-btn reset-btn"
+        (click)="resetTime()"
+        title="Zurück zu jetzt"
+      >
+        🔄 Reset
+      </button>
+    </div>
+  </div>
+</div>

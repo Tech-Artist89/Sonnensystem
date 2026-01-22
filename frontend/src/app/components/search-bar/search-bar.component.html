@@ -1,0 +1,48 @@
+<!-- Search Bar - Glassmorphism Design -->
+<div class="search-bar-container">
+  <div class="search-input-wrapper">
+    <span class="search-icon">🔍</span>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Planeten suchen..."
+      [value]="searchQuery()"
+      (input)="onSearchInput($any($event.target).value)"
+      (focus)="toggleDropdown()"
+      (keydown.enter)="onEnterPress()"
+      (keydown.escape)="closeDropdown()"
+      autocomplete="off"
+    />
+    <button
+      class="clear-btn"
+      *ngIf="searchQuery()"
+      (click)="clearSearch()"
+      aria-label="Clear search"
+    >
+      <span>✕</span>
+    </button>
+  </div>
+
+  <!-- Dropdown List -->
+  <div class="dropdown-list" *ngIf="isDropdownOpen() && filteredBodies().length > 0">
+    <div
+      class="dropdown-item"
+      *ngFor="let body of filteredBodies()"
+      (click)="selectBody(body)"
+    >
+      <span class="body-icon">{{ body.name === 'Sun' ? '☀️' : '🪐' }}</span>
+      <div class="body-info">
+        <span class="body-name">{{ body.name }}</span>
+        <span class="body-type">{{ body.name === 'Sun' ? 'Stern' : 'Planet' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Results Message -->
+  <div class="dropdown-list" *ngIf="isDropdownOpen() && filteredBodies().length === 0">
+    <div class="no-results">
+      <span class="no-results-icon">🔭</span>
+      <span class="no-results-text">Keine Planeten gefunden</span>
+    </div>
+  </div>
+</div>

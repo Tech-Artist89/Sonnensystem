@@ -1,0 +1,81 @@
+# ------------------------------
+# OS / System
+# ------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ------------------------------
+# IDEs / Editors
+# ------------------------------
+.idea/
+.vscode/
+.history/
+*.swp
+*.swo
+*~
+
+# (Optional) VS Code workspace settings doch versionieren?
+# -> Wenn ja, statt ".vscode/" nutze:
+# .vscode/*
+# !.vscode/settings.json
+# !.vscode/tasks.json
+# !.vscode/launch.json
+# !.vscode/extensions.json
+
+# ------------------------------
+# Logs
+# ------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ------------------------------
+# Node / Angular
+# ------------------------------
+node_modules/
+.npm/
+.node_repl_history
+
+dist/
+tmp/
+out-tsc/
+coverage/
+.angular/
+.angular/cache/
+bazel-out/
+
+# Angular public (dein Fall)
+frontend/public/
+
+# ------------------------------
+# Environment variables / secrets
+# ------------------------------
+.env
+.env.local
+.env.*.local
+
+# ------------------------------
+# Docker / Volumes
+# ------------------------------
+postgres_data/
+**/postgres_data/
+
+# ------------------------------
+# Python
+# ------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+
+venv/
+env/
+ENV/
+
+.pytest_cache/
+.coverage
+htmlcov/

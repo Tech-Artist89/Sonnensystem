@@ -1,0 +1,176 @@
+/* ===========================
+   Time Control Container
+   Position: Fixed at bottom-center
+   =========================== */
+
+.time-control-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.time-control-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===========================
+   Control Sections
+   =========================== */
+
+.control-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.speed-controls {
+  gap: 4px;
+}
+
+.info-display {
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===========================
+   Buttons
+   =========================== */
+
+.control-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  min-width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+}
+
+.control-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.control-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.control-btn.play-pause {
+  background: rgba(100, 180, 255, 0.2);
+  border-color: rgba(100, 180, 255, 0.4);
+  font-size: 18px;
+}
+
+.control-btn.play-pause:hover:not(:disabled) {
+  background: rgba(100, 180, 255, 0.3);
+  border-color: rgba(100, 180, 255, 0.6);
+}
+
+.control-btn.reset-btn {
+  font-size: 14px;
+  padding: 8px 16px;
+  min-width: auto;
+  gap: 6px;
+}
+
+/* ===========================
+   Info Display
+   =========================== */
+
+.speed-display,
+.date-display {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.speed-display {
+  align-items: center;
+}
+
+.date-display {
+  align-items: center;
+}
+
+.label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.value {
+  color: rgba(100, 180, 255, 1);
+  font-weight: 600;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+
+@media (max-width: 768px) {
+  .time-control-panel {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .info-display {
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 0;
+  }
+
+  .control-btn {
+    padding: 10px 14px;
+    font-size: 18px;
+    min-width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .time-control-container {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+  }
+
+  .time-control-panel {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

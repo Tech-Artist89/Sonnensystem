@@ -1,0 +1,65 @@
+<!-- Planet Info Sidebar - Glassmorphism Design -->
+<div class="planet-info-sidebar" *ngIf="isVisible()">
+  <div class="sidebar-header">
+    <div class="planet-title">
+      <span class="planet-icon">{{ selectedBody()?.name === 'Sun' ? '☀️' : '🪐' }}</span>
+      <h2>{{ selectedBody()?.name }}</h2>
+    </div>
+    <button class="close-btn" (click)="close()" aria-label="Close">
+      <span>✕</span>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Live Data Section -->
+  <section class="info-section">
+    <h3 class="section-title">Live-Daten</h3>
+    <div class="data-grid">
+      <div class="data-item" *ngIf="distanceToEarth()">
+        <span class="data-label">Distanz zur Erde</span>
+        <span class="data-value">{{ formatDistance(distanceToEarth()) }}</span>
+      </div>
+      <div class="data-item" *ngIf="velocity()">
+        <span class="data-label">Geschwindigkeit</span>
+        <span class="data-value cyan">{{ formatVelocity(velocity()) }}</span>
+      </div>
+      <div class="data-item" *ngIf="distanceFromSun()">
+        <span class="data-label">Von Sonne</span>
+        <span class="data-value orange">{{ formatDistance(distanceFromSun()) }}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Physical Data Section -->
+  <section class="info-section">
+    <h3 class="section-title">Physikalische Daten</h3>
+    <div class="data-grid">
+      <div class="data-item">
+        <span class="data-label">Radius</span>
+        <span class="data-value">{{ formatRadius(selectedBody()?.radius_km ?? 0) }}</span>
+      </div>
+      <div class="data-item">
+        <span class="data-label">Masse</span>
+        <span class="data-value">{{ formatMass(mass()) }}</span>
+      </div>
+      <div class="data-item">
+        <span class="data-label">Orbitalperiode</span>
+        <span class="data-value">{{ formatOrbitalPeriod(orbitalPeriod()) }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button class="action-btn primary" (click)="open3DModel()">
+      <span class="btn-icon">🔍</span>
+      <span>3D Model</span>
+    </button>
+    <button class="action-btn secondary" (click)="close()">
+      <span>Schließen</span>
+    </button>
+  </div>
+</div>

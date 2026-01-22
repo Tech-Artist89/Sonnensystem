@@ -1,0 +1,11 @@
+# Standard: Textdateien automatisch normalisieren
+* text=auto
+
+# Markdown immer LF
+*.md text eol=lf
+
+# JSON: je nach Geschmack – meist LF ist gut
+*.json text eol=lf
+
+# Falls du willst: alles unter .claude konsequent LF
+.claude/** text eol=lf

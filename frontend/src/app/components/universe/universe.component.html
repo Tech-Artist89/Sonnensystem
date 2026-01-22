@@ -1,0 +1,35 @@
+<!-- Fullscreen canvas for Three.js rendering -->
+<canvas #canvas></canvas>
+
+<!-- HUD Components -->
+<app-search-bar (flyToBody)="flyToBody($event)"></app-search-bar>
+<app-planet-info></app-planet-info>
+<app-tooltip></app-tooltip>
+
+<!-- Time Control Panel -->
+<app-time-control (onOrbitToggle)="toggleOrbits()"></app-time-control>
+
+<!-- Camera Controls Help (bottom-left) -->
+<div class="controls-help" [class.visible]="showControlsHelp()">
+  <div class="controls-header">
+    <h3>Steuerung</h3>
+    <button class="toggle-btn" (click)="toggleControlsHelp()">
+      {{ showControlsHelp() ? '−' : '+' }}
+    </button>
+  </div>
+  <div class="controls-content" *ngIf="showControlsHelp()">
+    <div class="control-group">
+      <h4>Maus</h4>
+      <div class="control-item"><span class="key">Linke Maustaste</span> Rotation</div>
+      <div class="control-item"><span class="key">Mittlere Maustaste</span> Zoom</div>
+      <div class="control-item"><span class="key">Rechte Maustaste</span> Pan</div>
+    </div>
+    <div class="control-group">
+      <h4>Tastatur</h4>
+      <div class="control-item"><span class="key">W/A/S/D</span> oder <span class="key">↑←↓→</span> Bewegen</div>
+      <div class="control-item"><span class="key">Q/E</span> Zoom In/Out</div>
+      <div class="control-item"><span class="key">R</span> Kamera zurücksetzen</div>
+      <div class="control-item"><span class="key">O</span> Orbits ein/aus</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,145 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: cosmos-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: cosmos_db
+      POSTGRES_USER: cosmos
+      POSTGRES_PASSWORD: cosmos_dev
+      # Performance tuning for development
+      POSTGRES_INITDB_ARGS: "-E UTF8 --locale=C"
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      # Persistent database storage
+      - postgres_data:/var/lib/postgresql/data
+      # Initialization scripts
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cosmos -d cosmos_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    networks:
+      - backend-network
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # FastAPI Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: development
+    container_name: cosmos-backend
+    restart: unless-stopped
+
+    environment:
+      # Database connection
+      DATABASE_URL: postgresql://cosmos:cosmos_dev@db:5432/cosmos_db
+      # Development settings
+      ENVIRONMENT: development
+      DEBUG: "true"
+      LOG_LEVEL: info
+      # CORS settings
+      ALLOWED_ORIGINS: "http://localhost,http://localhost:80,http://localhost:4200"
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      # Mount source code for hot-reload
+      - ./backend/app:/app/app:ro
+      # Keep __pycache__ in container
+      - /app/app/__pycache__
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+    networks:
+      - backend-network
+      - frontend-network
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Development: Show detailed logs
+    tty: true
+    stdin_open: true
+
+  # Angular Frontend + Nginx Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      # Use development stage for hot-reload (or production for static build)
+      target: production
+    container_name: cosmos-frontend
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    networks:
+      - frontend-network
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# Named volumes for data persistence
+volumes:
+  postgres_data:
+    driver: local
+    name: cosmos_postgres_data
+
+# Custom networks for service isolation
+networks:
+  # Backend network: db <-> backend
+  backend-network:
+    driver: bridge
+    name: cosmos_backend_net
+
+  # Frontend network: backend <-> frontend
+  frontend-network:
+    driver: bridge
+    name: cosmos_frontend_net
